@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+
+# Interactive system update, opened from the Waybar/Quickshell update modules.
+
+set -u
+
+clear
+if command -v figlet >/dev/null 2>&1; then
+    figlet -f smslant "Updates"
+    echo
+fi
+
+if command -v gum >/dev/null 2>&1; then
+    gum confirm "Start the system update now?" || exit 0
+else
+    read -r -p "Start the system update now? [y/N] " answer
+    case "$answer" in
+        y|Y|yes|YES) ;;
+        *) exit 0 ;;
+    esac
+fi
+
+if command -v paru >/dev/null 2>&1; then
+    paru -Syu
+elif command -v yay >/dev/null 2>&1; then
+    yay -Syu
+else
+    sudo pacman -Syu
+fi
+
+pkill -RTMIN+1 waybar 2>/dev/null || true
+qs ipc call updates refresh >/dev/null 2>&1 || true
+
+echo
+read -r -p "Update finished. Press Enter to close." _

@@ -1,0 +1,75 @@
+#!/usr/bin/env bash
+
+# phDotfiles settings menu. Replaces the external settings application with a
+# small Rofi front-end for the scripts that ship in this repository.
+
+set -u
+
+PH="$HOME/.config/phdotfiles"
+ROFI_THEME="$HOME/.config/rofi/config-compact.rasi"
+
+choose() {
+    printf '%s\n' \
+        "Waybar theme" \
+        "Toggle Waybar" \
+        "Wallpaper" \
+        "Random wallpaper" \
+        "Light / dark mode" \
+        "Display mode" \
+        "Network" \
+        "Bluetooth" \
+        "System updates" \
+        "Reload Hyprland" \
+        "Edit Hyprland config" \
+        "Open config folder" \
+        "Lock screen" \
+        | rofi -dmenu -i -p "phDotfiles" -theme "$ROFI_THEME"
+}
+
+choice="$(choose)"
+[ -n "$choice" ] || exit 0
+
+case "$choice" in
+    "Waybar theme")
+        exec "$HOME/.config/waybar/themeswitcher.sh"
+        ;;
+    "Toggle Waybar")
+        exec "$HOME/.config/waybar/toggle.sh"
+        ;;
+    "Wallpaper")
+        exec "$PH/scripts/ph-wallpaper-app"
+        ;;
+    "Random wallpaper")
+        exec "$PH/scripts/ph-wallpaper-app" --random
+        ;;
+    "Light / dark mode")
+        exec "$PH/scripts/ph-toggle-theme"
+        ;;
+    "Display mode")
+        exec "$PH/scripts/ph-display-mode"
+        ;;
+    "Network")
+        exec "$PH/scripts/ph-network"
+        ;;
+    "Bluetooth")
+        exec blueman-manager
+        ;;
+    "System updates")
+        exec kitty --class dotfiles-floating -e "$PH/scripts/ph-install-system-updates"
+        ;;
+    "Reload Hyprland")
+        exec hyprctl reload
+        ;;
+    "Edit Hyprland config")
+        exec "$PH/settings/editor.sh" "$HOME/.config/hypr/hyprland.lua"
+        ;;
+    "Open config folder")
+        exec "$PH/settings/filemanager" "$PH"
+        ;;
+    "Lock screen")
+        exec "$PH/scripts/ph-power" -l
+        ;;
+    *)
+        exit 0
+        ;;
+esac

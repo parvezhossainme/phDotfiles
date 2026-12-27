@@ -1,0 +1,1 @@
+$(cat ~/.config/phdotfiles/settings/terminal.sh) --class dotfiles-floating -e ~/.config/phdotfiles/scripts/ph-network

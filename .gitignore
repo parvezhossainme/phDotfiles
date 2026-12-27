@@ -1,0 +1,23 @@
+# Python bytecode
+__pycache__/
+*.pyc
+
+# Logs and local noise
+*.log
+*.bak
+*.old
+*.orig
+*.tmp
+* (copy *).*
+dotfiles/.config/fish/fish_variables
+.idea/
+.vscode/
+
+# Runtime state markers (written into the symlinked settings tree)
+dotfiles/.config/phdotfiles/settings/waybar-disabled
+dotfiles/.config/phdotfiles/settings/gamemode-enabled
+dotfiles/.config/phdotfiles/settings/hide-fastfetch
+dotfiles/.config/phdotfiles/settings/wallpaper_cache
+
+# Local agent config
+.claude/

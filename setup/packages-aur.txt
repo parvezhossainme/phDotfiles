@@ -1,0 +1,8 @@
+# AUR packages. These are optional additions; the desktop still works if one
+# fails to build, and the installer reports the failures at the end.
+hyprmod
+wlogout
+waypaper-git
+grimblast-git
+hyprsysteminfo
+hyprshade

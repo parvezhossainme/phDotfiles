@@ -1,0 +1,43 @@
+phDotfiles
+==========
+
+This repository is a personal Arch Linux + Hyprland configuration maintained by
+Parvez Hossain. It is distributed under the GNU General Public License v3.0;
+see LICENSE.
+
+Upstream credit
+---------------
+
+A large part of the Hyprland, Waybar, Rofi, SwayNC, Wlogout and Quickshell
+configuration was originally derived from the ML4W dotfiles project by Stephan
+Raabe:
+
+    https://github.com/mylinuxforwork/dotfiles
+
+ML4W is also licensed under the GNU General Public License v3.0. The ML4W
+names, paths and external ML4W applications have been removed from the running
+setup, but the copyright and license notices remain in effect. Individual
+source files retain their original author notices where present.
+
+Bundled fonts
+-------------
+
+The fonts in assets/fonts/ are distributed under their own licenses:
+
+- Fira Sans: SIL Open Font License 1.1 (assets/fonts/Fira_Sans/OFL.txt)
+- Fira Code: SIL Open Font License 1.1 (assets/fonts/FiraCode/LICENSE)
+- Material Icons: Apache License 2.0 (see assets/fonts/Material-Icons/)
+
+Third-party software installed by the installer
+-----------------------------------------------
+
+The installer can fetch or build third-party packages that are not part of
+this repository, including:
+
+- kora icon theme (https://github.com/bikass/kora)
+- Bibata cursors (https://github.com/ful1e5/Bibata_Cursor)
+- oh-my-posh (https://github.com/JanDeDobbeleer/oh-my-posh)
+- kasumi login greeter (https://github.com/Sam1624/kasumi), used only for the
+  optional greetd login screen
+
+Those projects remain under their own licenses and copyrights.

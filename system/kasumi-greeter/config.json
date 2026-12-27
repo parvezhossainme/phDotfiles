@@ -1,0 +1,11 @@
+{
+    "theme": "kasumi",
+    "background": "",
+    "dim": 0.35,
+    "blur": 0,
+    "videoSpeed": 1,
+    "avatar": "avatar",
+    "language": "",
+    "defaultUser": "__USER__",
+    "defaultSession": "hyprland"
+}

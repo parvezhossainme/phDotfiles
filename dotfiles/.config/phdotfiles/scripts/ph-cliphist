@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+
+# Clipboard history menu using Rofi and cliphist.
+
+case "${1:-}" in
+    d)
+        selected=$(cliphist list | rofi -dmenu -replace -config ~/.config/rofi/config-cliphist.rasi)
+        [ -z "$selected" ] && exit 0
+        echo "$selected" | cliphist delete
+        ;;
+    w)
+        cliphist wipe
+        ;;
+    *)
+        selected=$(cliphist list | rofi -dmenu -replace -config ~/.config/rofi/config-cliphist.rasi)
+        [ -z "$selected" ] && exit 0
+        echo "$selected" | cliphist decode | wl-copy
+        ;;
+esac
