@@ -111,6 +111,13 @@ if [ -f /etc/os-release ]; then
     esac
 fi
 
+if [ "$DRY_RUN" != 1 ] && [ "$ASSUME_YES" != 1 ]; then
+    if ! confirm "Install phDotfiles on this system now?"; then
+        info "Cancelled."
+        exit 0
+    fi
+fi
+
 failed_steps=()
 AUR_FAILED=()
 
