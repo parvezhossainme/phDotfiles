@@ -74,7 +74,7 @@ Useful flags:
 ./install.sh --dry-run       # print the plan, change nothing
 ./install.sh --yes           # no confirmation prompts
 ./install.sh --no-greeter    # keep the current login manager
-./install.sh --skip-packages # config/assets-only re-run
+./install.sh --skip-packages # re-run without installing packages
 ```
 
 After installation, log out and back in. The installer writes a log to
