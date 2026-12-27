@@ -49,6 +49,7 @@ install_kora() {
     verify_sha256 "$tmp/kora.tar.gz" "$KORA_TAR_SHA256" || { rm -rf "$tmp"; return 1; }
     tar -xzf "$tmp/kora.tar.gz" -C "$tmp"
     mkdir -p "$icons"
+    rm -rf "$icons/kora" "$icons/kora-pgrey"
     cp -a "$tmp/kora-${KORA_SHA}/kora" "$icons/"
     cp -a "$tmp/kora-${KORA_SHA}/kora-pgrey" "$icons/"
     rm -rf "$tmp"

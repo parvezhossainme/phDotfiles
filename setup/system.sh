@@ -20,7 +20,7 @@ enable_service bluetooth.service
 enable_service power-profiles-daemon.service
 run sudo systemctl set-default graphical.target || warn "Could not set graphical.target as default"
 
-if [ -x /usr/bin/zsh ] && [ "${SHELL:-}" != "/usr/bin/zsh" ]; then
+if [ -x /usr/bin/zsh ] && [ "$(readlink -f "${SHELL:-}" 2>/dev/null || true)" != "/usr/bin/zsh" ]; then
     info "Setting zsh as the login shell..."
     run sudo chsh -s /usr/bin/zsh "$USER" || warn "Could not change the login shell."
 fi

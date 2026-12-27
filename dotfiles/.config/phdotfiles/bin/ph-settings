@@ -23,7 +23,7 @@ choose() {
         "Edit Hyprland config" \
         "Open config folder" \
         "Lock screen" \
-        | rofi -dmenu -i -p "phDotfiles" -theme "$ROFI_THEME"
+        | rofi -dmenu -i -lines 13 -p "phDotfiles" -theme "$ROFI_THEME"
 }
 
 choice="$(choose)"

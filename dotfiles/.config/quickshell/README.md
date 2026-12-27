@@ -1,18 +1,24 @@
-# Start Quickshell in configuration folder
-qs -p ~/.config/quickshell &
+# phDotfiles Quickshell
 
-# Toggle Settings App
-qs -p ~/.config/quickshell ipc call settings toggle
+The default shell starts from `~/.config/quickshell/shell.qml`:
 
-# Toggle Welcome App
-qs -p ~/.config/quickshell ipc call welcome toggle
+```bash
+qs
+```
 
-2. Cross-App Launching
+Useful IPC calls:
 
-In your Welcome App, you can make the "Dotfiles Settings" button actually trigger the Settings window via IPC rather than launching a whole new process. In your WelcomeWindow.qml button's onClicked:
-QML
+```bash
+qs ipc call sidebar toggle
+qs ipc call calendar toggle
+qs ipc call wallpaper toggle
+qs ipc call power toggle
+qs ipc call welcome toggle
+qs ipc call theme-manager reload
+```
 
-onClicked: {
-    // This tells the background daemon to show the other window
-    Quickshell.execute(["qs", "-p", Quickshell.env("HOME") + "/.config/quickshell", "ipc", "call", "settings", "open"])
-}
+The separate overview app is started with:
+
+```bash
+qs -p ~/.config/quickshell/overview
+```
