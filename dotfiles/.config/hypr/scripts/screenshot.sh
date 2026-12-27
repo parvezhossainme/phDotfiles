@@ -49,14 +49,13 @@ export GRIMBLAST_EDITOR="$(cat ~/.config/phdotfiles/settings/screenshot-editor)"
 
 # Quick instant mode: full screen
 take_instant_full() {
-    grim -t "$image_format" "$NAME" && notify_user \
+    mkdir -p "$screenshot_folder"
+    grim -t "$image_format" "$screenshot_folder/$NAME" && notify_user \
         --a "${APP_NAME}" \
         --i "${NOTIFICATION_ICON}" \
         --s "Screenshot saved" \
         --m "$screenshot_folder/$NAME" \
         --t 1000
-
-    [[ -f "$HOME/$NAME" && -d "$screenshot_folder" && -w "$screenshot_folder" ]] && mv "$HOME/$NAME" "$screenshot_folder/"
 }
 
 # Quick instant mode: area selection
@@ -78,13 +77,13 @@ take_instant_area() {
     trap - EXIT
 
     # capture and notify
-    grim -g "$region" -t "$image_format" "$NAME" && notify_user \
+    mkdir -p "$screenshot_folder"
+    grim -g "$region" -t "$image_format" "$screenshot_folder/$NAME" && notify_user \
         --a "${APP_NAME}" \
         --i "${NOTIFICATION_ICON}" \
         --s "Screenshot saved" \
         --m "$screenshot_folder/$NAME" \
         --t 1000
-    [[ -f "$HOME/$NAME" && -d "$screenshot_folder" && -w "$screenshot_folder" ]] && mv "$HOME/$NAME" "$screenshot_folder/"
 }
 
 # Quick instant mode: area selection and copy to clipboard
@@ -288,24 +287,16 @@ timer() {
 # take shots
 takescreenshot() {
     sleep 1
-    grimblast --notify "$option_chosen" --filetype "$image_format" "$option_type_screenshot" $NAME
-    if [ -f $HOME/$NAME ]; then
-        if [ -d $screenshot_folder ]; then
-            mv $HOME/$NAME $screenshot_folder/
-        fi
-    fi
+    mkdir -p "$screenshot_folder"
+    grimblast --notify "$option_chosen" --filetype "$image_format" "$option_type_screenshot" "$screenshot_folder/$NAME"
 }
 
 takescreenshot_timer() {
     sleep 1
     timer
     sleep 1
-    grimblast --notify "$option_chosen" --filetype "$image_format" "$option_type_screenshot" $NAME
-    if [ -f $HOME/$NAME ]; then
-        if [ -d $screenshot_folder ]; then
-            mv $HOME/$NAME $screenshot_folder/
-        fi
-    fi
+    mkdir -p "$screenshot_folder"
+    grimblast --notify "$option_chosen" --filetype "$image_format" "$option_type_screenshot" "$screenshot_folder/$NAME"
 }
 
 # Execute Command
