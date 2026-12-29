@@ -15,7 +15,9 @@ BarPill {
         }) : "") + "\n\n" + I18n.tr("bar.clickSystemTab")
     level: SystemStats.tempFrac
     levelColor: SystemStats.cpuTemp >= 80 ? Theme.error : (SystemStats.cpuTemp >= 65 ? Theme.warning : Theme.accent)
+    levelAnchorItem: icon
     StyledText {
+        id: icon
         anchors.verticalCenter: parent.verticalCenter
         text: "󰔏"
         color: SystemStats.cpuTemp >= 80 ? Theme.error : Theme.accent

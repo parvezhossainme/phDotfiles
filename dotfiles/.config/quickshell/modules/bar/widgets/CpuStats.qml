@@ -23,7 +23,9 @@ BarPill {
     }
     level: SystemStats.cpuUsage
     levelColor: SystemStats.cpuUsage > 0.85 ? Theme.error : Theme.accent
+    levelAnchorItem: icon
     StyledText {
+        id: icon
         anchors.verticalCenter: parent.verticalCenter
         text: "󰻠"
         color: Theme.accent

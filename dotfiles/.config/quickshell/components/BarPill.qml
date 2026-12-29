@@ -14,6 +14,9 @@ Rectangle {
     // Level 0..1 (volume, charge…) partially fills the background
     property real level: -1
     property color levelColor: Theme.accent
+    // Optional leading icon to centre the level fill's rounded cap on,
+    // instead of anchoring the fill to the pill's left edge.
+    property Item levelAnchorItem: null
     property string tooltip: ""
     readonly property bool hovered: area.containsMouse
     readonly property bool pressed: area.pressed
@@ -49,7 +52,7 @@ Rectangle {
     Rectangle {
         id: levelFill
         visible: pill.level >= 0
-        anchors.left: parent.left
+        x: pill.levelAnchorItem ? row.x + pill.levelAnchorItem.x + pill.levelAnchorItem.width / 2 - height / 2 : 0
         anchors.verticalCenter: parent.verticalCenter
         height: parent.height
         radius: pill.radius

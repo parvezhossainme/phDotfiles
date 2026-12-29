@@ -24,9 +24,11 @@ PanelWindow {
         label: "bar"
     }
 
-    // Left and right sections live in clipped areas bounded by the centred
-    // clock's animated edges, so a wide workspace row can never overlap the
-    // clock or its hover-expanded date.
+    // The right section keeps its natural width and is never clipped. The
+    // clock stays screen-centred while it fits, then shifts left just enough
+    // to keep a gap from the right section (see the x binding below). The
+    // left stats yield space first and are hidden pill-by-pill when they no
+    // longer fit completely.
     Item {
         id: leftArea
         anchors.left: parent.left
@@ -36,55 +38,62 @@ PanelWindow {
         anchors.bottom: parent.bottom
         clip: true
 
+        readonly property real wsWidth: workspaces.implicitWidth
+        readonly property bool showTemp: width >= wsWidth + Theme.spacing + tempStats.implicitWidth
+        readonly property bool showRam: showTemp && width >= wsWidth + Theme.spacing + tempStats.implicitWidth + Theme.spacing + ramStats.implicitWidth
+        readonly property bool showCpu: showRam && width >= wsWidth + Theme.spacing + tempStats.implicitWidth + Theme.spacing + ramStats.implicitWidth + Theme.spacing + cpuStats.implicitWidth
+
         Row {
             id: leftSection
             anchors.left: parent.left
             anchors.verticalCenter: parent.verticalCenter
             spacing: Theme.spacing
 
-            Workspaces {}
-            TempStats {}
-            RamStats {}
-            CpuStats {}
+            Workspaces {
+                id: workspaces
+            }
+            TempStats {
+                id: tempStats
+                visible: leftArea.showTemp
+            }
+            RamStats {
+                id: ramStats
+                visible: leftArea.showRam
+            }
+            CpuStats {
+                id: cpuStats
+                visible: leftArea.showCpu
+            }
         }
     }
 
-    Item {
-        id: rightArea
-        anchors.left: clock.right
-        anchors.leftMargin: Theme.spacing
+    Row {
+        id: rightSection
         anchors.right: parent.right
         anchors.rightMargin: 2
-        anchors.top: parent.top
-        anchors.bottom: parent.bottom
-        clip: true
+        anchors.verticalCenter: parent.verticalCenter
+        spacing: Theme.spacing
 
-        Row {
-            id: rightSection
-            anchors.right: parent.right
-            anchors.verticalCenter: parent.verticalCenter
-            spacing: Theme.spacing
-
-            AgentIndicator {}
-            // MediaPill {}
-            Tray {}
-            StatusIndicators {}
-            NotificationBell {}
-            Volume {}
-            PowerProfilePill {
-                barWindow: bar
-            }
-            MousePill {}
-            Battery {}
-            PowerButton {
-                barScreen: bar.screen
-            }
+        AgentIndicator {}
+        // MediaPill {}
+        Tray {}
+        StatusIndicators {}
+        NotificationBell {}
+        Volume {}
+        PowerProfilePill {
+            barWindow: bar
+        }
+        MousePill {}
+        Battery {}
+        PowerButton {
+            barScreen: bar.screen
         }
     }
 
     Clock {
         id: clock
-        anchors.centerIn: parent
+        anchors.verticalCenter: parent.verticalCenter
+        x: Math.max(0, Math.min(Math.round((bar.width - clock.width) / 2), rightSection.x - Theme.spacing - clock.width))
     }
 
     BarTooltipWindow {
