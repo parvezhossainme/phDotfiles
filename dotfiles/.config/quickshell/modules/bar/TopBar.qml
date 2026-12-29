@@ -86,6 +86,7 @@ PanelWindow {
         MousePill {}
         Battery {}
         PowerButton {
+            barWindow: bar
             barScreen: bar.screen
         }
     }

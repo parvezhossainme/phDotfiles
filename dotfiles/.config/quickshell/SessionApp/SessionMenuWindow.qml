@@ -240,7 +240,8 @@ PanelWindow {
             handleMorph: motion.expansion
             normalPowerFont: Qt.font({
                 family: "JetBrainsMono Nerd Font Mono",
-                pixelSize: 19
+                pixelSize: 19,
+                weight: Font.Bold
             })
             normalPowerColour: palette.error
             reveal: motion.panelReveal

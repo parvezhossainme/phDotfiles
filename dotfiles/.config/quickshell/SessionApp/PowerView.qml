@@ -24,7 +24,8 @@ Item {
     property real handleMorph: Math.max(0, Math.min(1, cornerReveal))
     property font normalPowerFont: Qt.font({
         family: "JetBrainsMono Nerd Font Mono",
-        pixelSize: 19
+        pixelSize: 19,
+        weight: Font.Bold
     })
     property color normalPowerColour: colours.error
     property bool acceptingInput: true
