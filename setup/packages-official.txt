@@ -69,6 +69,7 @@ sof-firmware
 alsa-ucm-conf
 alsa-utils
 networkmanager
+iwd
 nm-connection-editor
 network-manager-applet
 bluez

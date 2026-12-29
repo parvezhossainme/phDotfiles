@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 # Direct actions used when hyprshutdown is missing or stuck.
-lock_action()     { pidof hyprlock || hyprlock; }
+lock_action()     { qs ipc call lock lock 2>/dev/null || { pidof hyprlock || hyprlock; }; }
 suspend_action()  { systemctl suspend; }
 logout_now()      { hyprctl dispatch 'hl.dsp.exit()'; }
 reboot_now()      { systemctl reboot; }

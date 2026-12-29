@@ -20,6 +20,36 @@ enable_service bluetooth.service
 enable_service power-profiles-daemon.service
 run sudo systemctl set-default graphical.target || warn "Could not set graphical.target as default"
 
+# Use iwd as NetworkManager's only Wi-Fi backend. wpa_supplicant is masked so
+# it cannot be D-Bus-activated as a second supplicant on the same interface.
+if pacman -Q iwd >/dev/null 2>&1; then
+    info "Configuring NetworkManager to use iwd..."
+    wifi_conf=/etc/NetworkManager/conf.d/wifi-backend.conf
+    wifi_desired="[device]
+wifi.backend=iwd"
+    if [ "$DRY_RUN" = 1 ]; then
+        printf '    [dry-run] write %s\n' "$wifi_conf"
+        printf '    [dry-run] mask wpa_supplicant.service\n'
+    else
+        nm_changed=0
+        sudo install -d -m755 /etc/NetworkManager/conf.d
+        if [ ! -f "$wifi_conf" ] || [ "$(sudo cat "$wifi_conf" 2>/dev/null)" != "$wifi_desired" ]; then
+            printf '%s\n' "$wifi_desired" | sudo tee "$wifi_conf" >/dev/null
+            nm_changed=1
+        fi
+        if [ "$(systemctl is-enabled wpa_supplicant.service 2>/dev/null || true)" != "masked" ]; then
+            if sudo systemctl mask --now wpa_supplicant.service; then
+                nm_changed=1
+            else
+                warn "Could not mask wpa_supplicant.service"
+            fi
+        fi
+        if [ "$nm_changed" = 1 ]; then
+            sudo systemctl restart NetworkManager.service || warn "Could not restart NetworkManager."
+        fi
+    fi
+fi
+
 if [ -x /usr/bin/zsh ] && [ "$(readlink -f "${SHELL:-}" 2>/dev/null || true)" != "/usr/bin/zsh" ]; then
     info "Setting zsh as the login shell..."
     run sudo chsh -s /usr/bin/zsh "$USER" || warn "Could not change the login shell."
