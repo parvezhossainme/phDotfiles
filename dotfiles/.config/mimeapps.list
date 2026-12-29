@@ -1,0 +1,45 @@
+[Added Associations]
+application/x-7z-compressed=dev.noctalia.luciole.desktop;org.kde.ark.desktop;
+application/x-zerosize=org.kde.kate.desktop;
+text/plain=org.gnome.TextEditor.desktop;nvim.desktop;org.kde.kwrite.desktop;userapp-nvim -KGRLC3.desktop;org.kde.kate.desktop;
+application/octet-stream=org.kde.kate.desktop;
+application/x-shellscript=org.gnome.TextEditor.desktop;org.kde.kwrite.desktop;nvim.desktop;
+application/json=org.gnome.TextEditor.desktop;nvim.desktop;
+application/zip=dev.noctalia.luciole.desktop;org.kde.ark.desktop;
+video/mp4=vlc.desktop;
+application/vnd.ms-publisher=org.gnome.TextEditor.desktop;
+application/pdf=com.google.Chrome.desktop;google-chrome.desktop;okularApplication_pdf.desktop;wordcraft.desktop;pdfcraft.desktop;
+application/sql=org.gnome.TextEditor.desktop;
+application/x-tar=dev.noctalia.luciole.desktop;org.kde.ark.desktop;
+
+[Default Applications]
+text/html=google-chrome.desktop
+x-scheme-handler/about=google-chrome.desktop
+x-scheme-handler/http=google-chrome.desktop
+x-scheme-handler/https=google-chrome.desktop
+x-scheme-handler/unknown=google-chrome.desktop
+inode/directory=dev.noctalia.luciole.desktop
+application/zip=dev.noctalia.luciole.desktop
+application/x-tar=dev.noctalia.luciole.desktop
+application/x-7z-compressed=dev.noctalia.luciole.desktop
+application/vnd.rar=dev.noctalia.luciole.desktop
+application/x-rar=dev.noctalia.luciole.desktop
+application/x-rar-compressed=dev.noctalia.luciole.desktop
+application/x-compressed-tar=dev.noctalia.luciole.desktop
+application/x-bzip2-compressed-tar=dev.noctalia.luciole.desktop
+application/x-bzip-compressed-tar=dev.noctalia.luciole.desktop
+application/x-xz-compressed-tar=dev.noctalia.luciole.desktop
+application/x-zstd-compressed-tar=dev.noctalia.luciole.desktop
+application/gzip=dev.noctalia.luciole.desktop
+application/x-bzip2=dev.noctalia.luciole.desktop
+application/x-xz=dev.noctalia.luciole.desktop
+application/zstd=dev.noctalia.luciole.desktop
+x-scheme-handler/terminal=kitty.desktop
+application/x-zerosize=org.kde.kate.desktop
+text/plain=org.kde.kate.desktop
+application/octet-stream=org.kde.kate.desktop
+video/mp4=vlc.desktop
+application/vnd.ms-publisher=org.gnome.TextEditor.desktop
+x-scheme-handler/postman=Postman.desktop
+application/pdf=pdfcraft.desktop
+x-scheme-handler/claude-cli=claude-code-url-handler.desktop

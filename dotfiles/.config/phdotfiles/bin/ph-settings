@@ -64,7 +64,7 @@ case "$choice" in
         exec "$PH/settings/editor.sh" "$HOME/.config/hypr/hyprland.lua"
         ;;
     "Open config folder")
-        exec thunar "$PH"
+        exec luciole "$PH"
         ;;
     "Lock screen")
         exec "$PH/scripts/ph-power" -l

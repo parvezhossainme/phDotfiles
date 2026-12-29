@@ -127,7 +127,7 @@
     // Filemanager Launcher
     "custom/filemanager": {
         "format": "",
-        "on-click": "thunar",
+        "on-click": "luciole",
         "tooltip": false
     },
 

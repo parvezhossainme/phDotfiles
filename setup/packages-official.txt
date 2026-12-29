@@ -34,9 +34,7 @@ rofi-emoji
 swaync
 kitty
 firefox
-thunar
-thunar-archive-plugin
-thunar-volman
+luciole
 file-roller
 gvfs
 gvfs-mtp
