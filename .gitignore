@@ -21,3 +21,4 @@ dotfiles/.config/phdotfiles/settings/wallpaper_cache
 
 # Local agent config
 .claude/
+.commandcode/*

@@ -9,6 +9,7 @@ import "CalendarApp"
 import "WallpaperApp"
 import "StatusbarApp"
 import "DockApp"
+import "SessionApp"
 import "CustomTheme"
 import qs.modules.bar
 import qs.modules.frame
@@ -26,6 +27,7 @@ ShellRoot {
 
     WelcomeWindow {}
     PowerWindow {}
+    SessionMenuWindow {}
     SidebarWindow {}
     CalendarWindow {}
     WallpaperWindow {}
