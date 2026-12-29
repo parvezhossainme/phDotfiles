@@ -203,8 +203,8 @@ Commented-out binds are not listed.
 | `SUPER + CTRL + L` | Lock screen |
 | `SUPER + CTRL + R` | Reload Hyprland configuration (`hyprctl reload`) |
 | `SUPER + SHIFT + R` | Reload Hyprland config (script) |
-| `SUPER + SHIFT + B` | Reload Waybar |
-| `SUPER + CTRL + B` | Toggle Waybar |
+| `SUPER + SHIFT + B` | Reload the active status bar (Waybar or Kasumi) |
+| `SUPER + CTRL + B` | Toggle the active status bar (Waybar or Kasumi) |
 | `SUPER + SHIFT + M` | Toggle light/dark theme |
 | `SUPER + ALT + G` | Toggle game mode (gaps become 0) |
 | `SUPER + SHIFT + H` | Toggle Hyprsunset (night light) |

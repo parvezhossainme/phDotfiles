@@ -88,8 +88,8 @@ hl.bind(mainMod .. " + ALT + W", hl.dsp.exec_cmd("~/.config/phdotfiles/scripts/p
 
 hl.bind(mainMod .. " + A", hl.dsp.exec_cmd("~/.config/hypr/scripts/launcher.sh"), { description = "Open application launcher" })
 hl.bind(mainMod .. " + CTRL + K", hl.dsp.exec_cmd("~/.config/hypr/scripts/keybindings.sh"), { description = "Show keybindings" })
-hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd("~/.config/waybar/launch.sh"), { description = "Reload waybar" })
-hl.bind(mainMod .. " + CTRL + B", hl.dsp.exec_cmd("~/.config/waybar/toggle.sh"), { description = "Toggle waybar" })
+hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd("~/.config/phdotfiles/scripts/ph-reload-statusbar"), { description = "Reload status bar" })
+hl.bind(mainMod .. " + CTRL + B", hl.dsp.exec_cmd("~/.config/phdotfiles/scripts/ph-toggle-statusbar"), { description = "Toggle status bar" })
 hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd("~/.config/hypr/scripts/loadconfig.sh"), { description = "Reload hyprland config" })
 hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("~/.config/phdotfiles/scripts/ph-cliphist"), { description = "Open clipboard manager" })
 hl.bind(mainMod .. " + CTRL + T", hl.dsp.exec_cmd("~/.config/waybar/themeswitcher.sh"), { description = "Open waybar theme switcher" })
