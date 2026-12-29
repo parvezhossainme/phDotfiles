@@ -145,6 +145,7 @@ PanelWindow {
             return;
         }
         pendingAction = "";
+        palette.reload();
         requestCursor();
     }
 
@@ -225,6 +226,7 @@ PanelWindow {
             panelOpacity: 1
             optionColour: palette.surfaceContainerHigh
             twelveHour: !Config.clock24h
+            clockRunning: SessionMenuState.menuVisible
             fontFamily: palette.fontFamily
             railWidth: SessionMenuState.barHeight || 30
             borderThickness: 0

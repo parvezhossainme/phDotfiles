@@ -77,7 +77,7 @@ Item {
         dragging = false;
         pointerInitialized = false;
         now = new Date();
-        if (visible)
+        if (visible && root.clockRunning)
             forceActiveFocus();
     }
 
@@ -111,7 +111,7 @@ Item {
     }
 
     focus: visible
-    onVisibleChanged: if (visible)
+    onVisibleChanged: if (visible && root.clockRunning)
         forceActiveFocus()
     Component.onCompleted: reset()
 
