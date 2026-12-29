@@ -12,8 +12,10 @@ scratch on a fresh Arch base system and kept in sync with this repository.
 
 The desktop look and behavior are the point of this repo and are preserved:
 
-- Waybar status bar with the shipped themes (`ph-minimal` is the active default
-  in `dotfiles/.config/phdotfiles/settings/waybar-theme.sh`).
+- Quickshell Kasumi status bar as the active default (`settings/statusbar` is
+  `quickshell`), with screen frame, workspaces, system stats and power button.
+  Waybar remains available as the alternative bar (switch it from the Settings
+  menu); its shipped themes include `ph-minimal`.
 - Hyprlock lock screen with blurred wallpaper, clock, user name and avatar.
 - Kasumi login screen on greetd (optional, installed by default).
 - Hyprland keybindings, monitors, workspaces, gaps, borders, rounding, blur,
@@ -199,7 +201,7 @@ Commented-out binds are not listed.
 
 | Shortcut | Action |
 | --- | --- |
-| `SUPER + CTRL + P` | Open power menu (Quickshell) |
+| `SUPER + CTRL + P` | Open the Quickshell session power menu |
 | `SUPER + CTRL + L` | Lock screen |
 | `SUPER + CTRL + R` | Reload Hyprland configuration (`hyprctl reload`) |
 | `SUPER + SHIFT + R` | Reload Hyprland config (script) |

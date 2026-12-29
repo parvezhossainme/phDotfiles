@@ -1,7 +1,7 @@
 import QtQuick
 import Quickshell
-import Quickshell.Io
 import qs.theme
+import qs.services
 import qs.components
 
 // Notification pill for phDotfiles. Uses swaync-client (same daemon as the phDotfiles
@@ -10,7 +10,7 @@ import qs.components
 BarPill {
     id: root
 
-    property int count: 0
+    readonly property int count: Notifications.count
     readonly property int unread: count
 
     interactive: true
@@ -20,23 +20,6 @@ BarPill {
             Quickshell.execDetached(["swaync-client", "-d", "-sw"])
         else
             Quickshell.execDetached(["swaync-client", "-t", "-sw"])
-    }
-
-    Process {
-        id: swayncProc
-        command: ["swaync-client", "-swb"]
-        running: true
-        stdout: SplitParser {
-            onRead: data => {
-                try {
-                    const parsed = JSON.parse(data)
-                    const n = parseInt(parsed.text, 10)
-                    root.count = isNaN(n) || n < 0 ? 0 : n
-                } catch (e) {
-                    // Ignore malformed lines.
-                }
-            }
-        }
     }
 
     StyledText {

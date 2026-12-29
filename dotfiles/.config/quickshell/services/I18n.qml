@@ -22,7 +22,7 @@ Singleton {
     readonly property string fallbackCode: "en"
 
     readonly property string systemCode: Qt.locale().name.split("_")[0]
-    readonly property string preferred: Persist.get("language", Config.language || "")
+    readonly property string preferred: Config.language || ""
     readonly property string language: preferred || systemCode
 
     property var strings: ({})
@@ -38,7 +38,7 @@ Singleton {
     readonly property var locale: Qt.locale(meta.locale || "en_US")
 
     function setLanguage(code) {
-        Persist.set("language", code);
+        Config.set("language", code);
     }
 
     function tr(key, args) {

@@ -197,10 +197,10 @@ FloatingWindow {
                     }
                 }
                 PhMenuSeparator {}
-                PhMenuItem { 
-                    text: qsTr("Exit Hyprland") 
+                PhMenuItem {
+                    text: qsTr("Power Menu")
                     onClicked: {
-                        Quickshell.execDetached(["bash", "-c", "qs ipc call power toggle"])
+                        Quickshell.execDetached(["bash", "-c", "qs ipc call session toggle"])
                     }
                 }
 

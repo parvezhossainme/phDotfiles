@@ -3,7 +3,6 @@
 import Quickshell
 import Quickshell.Io
 import "WelcomeApp"
-import "PowerApp"
 import "SidebarApp"
 import "CalendarApp"
 import "WallpaperApp"
@@ -26,7 +25,6 @@ ShellRoot {
     }
 
     WelcomeWindow {}
-    PowerWindow {}
     SessionMenuWindow {}
     SidebarWindow {}
     CalendarWindow {}

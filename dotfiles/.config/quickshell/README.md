@@ -12,7 +12,7 @@ Useful IPC calls:
 qs ipc call sidebar toggle
 qs ipc call calendar toggle
 qs ipc call wallpaper toggle
-qs ipc call power toggle
+qs ipc call session toggle
 qs ipc call welcome toggle
 qs ipc call theme-manager reload
 ```

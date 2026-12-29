@@ -345,7 +345,8 @@ PanelWindow {
             }
         }
         root.workspacesRef = ws
-        root.navItems = items
+        // Workspace delegates can still be null briefly while they are created.
+        root.navItems = items.filter(Boolean)
     }
 
     Component.onCompleted: Qt.callLater(rebuildNavItems)
@@ -355,8 +356,11 @@ PanelWindow {
     // both when the selection moves and when navItems changes underneath it.
     function applyFocus(): void {
         let items = root.navItems
-        for (let i = 0; i < items.length; i++)
+        for (let i = 0; i < items.length; i++) {
+            if (!items[i])
+                continue
             items[i].focused = (i === root.focusIndex)
+        }
     }
 
     onFocusIndexChanged: applyFocus()

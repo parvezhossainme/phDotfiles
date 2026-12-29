@@ -45,20 +45,12 @@ Singleton {
     property bool notificationsPinned: false
     readonly property bool notificationsOpen: notificationsReveal.open
 
-    property bool powerTrigger: false
-    property bool powerHover: false
-    // Opened with a key (qs ipc call power toggle): takes the keyboard, stays until used
-    property bool powerKeyboard: false
-    readonly property bool powerOpen: powerReveal.open
-
     function closeAll() {
         dashboardPinned = false;
         dashboardSoft = false;
         notificationsPinned = false;
         dashboardTrigger = dashboardHover = false;
         notificationsTrigger = notificationsHover = false;
-        powerTrigger = powerHover = false;
-        powerKeyboard = false;
     }
 
     HoverReveal {
@@ -82,11 +74,5 @@ Singleton {
         id: notificationsReveal
         interval: 200
         wanted: root.notificationsTrigger || root.notificationsHover || root.notificationsPinned
-    }
-
-    HoverReveal {
-        id: powerReveal
-        interval: 250
-        wanted: root.powerTrigger || root.powerHover || root.powerKeyboard
     }
 }
